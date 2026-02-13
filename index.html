@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back to Top with Scroll Progress</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+    }
+
+    /* Demo Content */
+    .content {
+        padding: 50px;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    p {
+        margin-bottom: 20px;
+    }
+
+    /* Scroll Button */
+    .progress-wrap {
+        position: fixed;
+        right: 30px;
+        bottom: 30px;
+        height: 60px;
+        width: 60px;
+        cursor: pointer;
+        border-radius: 50%;
+        background: conic-gradient(#4e73df 0%, #e0e0e0 0%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.3s ease;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .progress-wrap.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .progress-wrap::after {
+        content: "↑";
+        font-size: 24px;
+        font-weight: bold;
+        color: #4e73df;
+        background: white;
+        height: 45px;
+        width: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="content">
+    <h1>Scroll Down</h1>
+
+    <!-- Dummy content for scroll -->
+    <script>
+        for (let i = 0; i < 50; i++) {
+            document.write("<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>");
+        }
+    </script>
+</div>
+
+<!-- Back to Top Button -->
+<div class="progress-wrap" id="progressWrap"></div>
+
+<script>
+    const progressWrap = document.getElementById("progressWrap");
+
+    window.addEventListener("scroll", function () {
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrollPercent = (scrollTop / scrollHeight) * 100;
+
+        // Update Progress Circle
+        progressWrap.style.background = 
+            `conic-gradient(#4e73df ${scrollPercent}%, #e0e0e0 ${scrollPercent}%)`;
+
+        // Show Button After Scrolling
+        if (scrollTop > 200) {
+            progressWrap.classList.add("active");
+        } else {
+            progressWrap.classList.remove("active");
+        }
+    });
+
+    // Smooth Scroll to Top
+    progressWrap.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+</script>
+
+</body>
+</html>
